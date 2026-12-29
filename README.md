@@ -1,2 +1,14 @@
 # Student-Performance-Early-Warning-System
 Machine learning based Student Performance Early-Warning-System 
+
+1. Problem Statement
+
+students  academic difficulties are often identified after their performance has already declined. This project aims to identify students who may need additional academic support by analysing their available academic data.
+
+2. Project Objective
+. Analyse students academic data
+. Classify students
+. Help teacher identify students who may need timely academic support.
+
+3.  Expected Output 
+The system will analyse student data and provide a predicted academic risk category: Low Risk, Medium Risk, or High Risk.

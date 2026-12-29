@@ -13,5 +13,23 @@ print("\nMissing Values:")   # MISSING VALUES = 0
 print(df.isnull().sum())
 
 print("\nduplicate Records:")
-print(df.duplicated().sum())
+print(df.duplicated().sum())   # Duplicate records = 0
+
+print(df["G3"].describe())
+
+print("\n Categorical column values:")
+
+categorical_columns = [
+    "school", "sex", "address", "famsize",
+    "Pstatus", "Mjob", "Fjob", "reason",
+    "guardian", "schoolsup", "famsup", "paid",
+    "activities", "nursery", "higher",
+    "internet", "romantic"
+]
+
+for col in categorical_columns:
+    print(f"\n{col}:")
+    print(df[col].value_counts())
+
+# Stage 2
 
