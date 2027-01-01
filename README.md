@@ -12,3 +12,11 @@ students  academic difficulties are often identified after their performance has
 
 3.  Expected Output 
 The system will analyse student data and provide a predicted academic risk category: Low Risk, Medium Risk, or High Risk.
+
+
+# Learning Resourses (YouTube_Channel)
+
+
+- Dataset understanding : intellipaat
+- Exploratory Data analysis : intellipaat
+- Model Training : Data Professor
