@@ -35,32 +35,32 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns 
 
-#sns.set_theme(style="whitegrid", palette="muted")
-#plt.rcParams["figure.figsize"]=(5,3)
+sns.set_theme(style="whitegrid", palette="muted")
+plt.rcParams["figure.figsize"]=(5,3)
 
 num_cols = [
 "freetime","goout","Dalc","Walc","health","absences","G1","G2","G3"
 ]
 df[num_cols].describe()
 
-#for col in num_cols:
-    #sns.histplot(df[col],bins=30, kde=True, color="#6C63FF", edgecolor="white")
-    #plt.title("Distribution of" +col)
-    #plt.show()
+for col in num_cols:
+    sns.histplot(df[col],bins=30, kde=True, color="#6C63FF", edgecolor="white")
+    plt.title("Distribution of" +col)
+    plt.show()
 
 #count plots: one bar  chart per categorical column
 
-#for col in categorical_columns:
-    #sns.countplot(data=df, x=col, color="#63C1FF")
-    #plt.title("Count of "+ col)
-    #plt.grid(axis="both", linestyle="-", alpha=0.7)
-    #plt.show()
+for col in categorical_columns:
+    sns.countplot(data=df, x=col, color="#63C1FF")
+    plt.title("Count of "+ col)
+    plt.grid(axis="both", linestyle="-", alpha=0.7)
+    plt.show()
 
 #OUTLIERS:-  
 
-#for col in num_cols:
-    #sns.boxplot(x=df[col], color="#552105")
-    #plt.title("Box plot of" +col)
+for col in num_cols:
+    sns.boxplot(x=df[col], color="#552105")
+    plt.title("Box plot of" +col)
 
 
 for col in num_cols:
@@ -82,39 +82,38 @@ print((df["G3"].value_counts(normalize=True)*100).round(1))
 
 
 # BAR chart of G3
-#sns.countplot(data=df, x="G3", palette="mako")
-#plt.title("Final Grade Distribution")
-#plt.show()
+sns.countplot(data=df, x="G3", palette="mako")
+plt.title("Final Grade Distribution")
+plt.show()
 
-#df.groupby("G3")[num_cols].mean()
+df.groupby("G3")[num_cols].mean()
 
-#for col in num_cols:
-    #sns.boxplot(data=df, x="G3", y=col,hue="G3", palette="mako", legend=False)
-    #plt.title(col+"G3")
-    #plt.show()
+for col in num_cols:
+    sns.boxplot(data=df, x="G3", y=col,hue="G3", palette="mako", legend=False)
+    plt.title(col+"G3")
+    plt.show()
 
-#for col in categorical_columns:
-    #sns.countplot(data=df, x=col,hue="G3", palette="rocket", legend=False)
-    #plt.title(col+" vs G3")
-    #plt.show()
+for col in categorical_columns:
+    sns.countplot(data=df, x=col,hue="G3", palette="rocket", legend=False)
+    plt.title(col+" vs G3")
+    plt.show()
+sns.scatterplot(data=df, x="G1", y="G3")
+plt.show()
 
-#s#ns.scatterplot(data=df, x="G1", y="G3")
-#plt.show()
+sns.scatterplot(data=df, x="G2", y="G3")
+plt.show()
 
-#s#ns.scatterplot(data=df, x="G2", y="G3")
-#plt.show()
+sns.scatterplot(data=df, x="absences", y="G3")
+plt.show()
 
-#sns.scatterplot(data=df, x="absences", y="G3")
-#plt.show()
+sns.scatterplot(data=df,x="health", y="G3" )
+plt.show()
 
-#sns.scatterplot(data=df,x="health", y="G3" )
-#plt.show()
+sns.scatterplot(data=df, x="Dalc", y="G3")
+plt.show()
 
-#s#ns.scatterplot(data=df, x="Dalc", y="G3")
-#plt.show()
-
-#sns.scatterplot(data=df, x="Walc", y="G3")
-#plt.show()
+sns.scatterplot(data=df, x="Walc", y="G3")
+plt.show()
 
 
 ##Datacleaning
@@ -156,9 +155,9 @@ print("no. of rows removed", rows_before-len(df))
 
 
 for col in num_cols:
-    #sns.boxplot(x=df[col], color="orange")
-   # plt.title("box plot of" + col +"(after removing outliers)")
-    #plt.show()
+    sns.boxplot(x=df[col], color="orange")
+    plt.title("box plot of" + col +"(after removing outliers)")
+    plt.show()
 
 
     df = df.rename(columns={
