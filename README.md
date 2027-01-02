@@ -20,3 +20,13 @@ The system will analyse student data and provide a predicted academic risk categ
 - Dataset understanding : intellipaat
 - Exploratory Data analysis : intellipaat
 - Model Training : Data Professor
+
+
+# **DASHBOARD**
+
+- YouTube Tutorials: Used for learning concepts, understanding code implementation, and dashboard development.
+
+- AI Tools: Used for guidance, debugging errors, understanding code, and improving the project structure.
+
+- Self Implementation: The code was practiced, modified, and implemented by me according to the project requirements.
+

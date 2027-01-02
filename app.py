@@ -145,7 +145,8 @@ for col in num_cols:
     lower = Q1-1.5*IQR
     upper = Q3+1.5*IQR
 
-    df = df[(df[col]>= lower) & (df[col]<=upper)]
+    outside = df[(df[col]>= lower) & (df[col]<=upper)]
+    print(col,"outliers:", outside.sum())
 
 df= df.reset_index(drop=True)
 
@@ -289,8 +290,8 @@ lr_test_r2 = r2_score(y_test, y_lr_test_pred)
 
 print('LR MSE (Train):', lr_train_mse)
 print('LR R2 (Train):', lr_train_r2)
-print('LR MSE (Test):', lr_train_mse)
-print('LR MSE (Test):', lr_train_r2)
+print('LR MSE (Test):', lr_test_mse)
+print('LR MSE (Test):', lr_test_r2)
 
 lr_results = pd.DataFrame(['Linear regression', lr_train_mse, lr_train_r2, lr_test_mse, lr_test_r2]).transpose()
 lr_results.columns = ['Method','Training MSE','Training R2','Testing MSE','Testing R2']
@@ -308,8 +309,8 @@ rf.fit(X_train,y_train)
 
 # Applying the model to make a prediction
 
-y_rf_train_pred = lr.predict(X_train)
-y_rf_test_pred = lr.predict(X_test)
+y_rf_train_pred = rf.predict(X_train)
+y_rf_test_pred = rf.predict(X_test)
 
 
 #  Evaluate model performance
@@ -324,8 +325,8 @@ rf_test_r2 = r2_score(y_test, y_rf_test_pred)
 
 print('RF MSE (Train):', rf_train_mse)
 print('RF R2 (Train):', rf_train_r2)
-print('RF MSE (Test):', rf_train_mse)
-print('RF MSE (Test):', rf_train_r2)
+print('RF MSE (Test):', rf_test_mse)
+print('RF MSE (Test):', rf_test_r2)
 
 rf_results = pd.DataFrame(['Random Forest', rf_train_mse, rf_train_r2, rf_test_mse, rf_test_r2]).transpose()
 rf_results.columns = ['Method','Training MSE','Training R2','Testing MSE','Testing R2']
@@ -404,4 +405,15 @@ plt.plot(y_train, p(y_train),'red')
 plt.ylabel('Predict Grades(G3)')
 plt.xlabel('Actual Grades')
 
- 
+import pickle
+model = dt
+with open('model_pickle','wb') as file:
+    pickle.dump(model,file)
+
+with open('model_pickle','rb') as f:
+    mp = pickle.load(f)
+predictions = mp.predict(X_test)
+
+predictions = mp.predict(X_test)
+
+print(predictions[:10])
